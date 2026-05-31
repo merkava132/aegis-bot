@@ -5,6 +5,9 @@ if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not string.find(bot
 local Utils = require( GetScriptDirectory()..'/FunLib/utils' )
 local BotBuild = dofile(GetScriptDirectory() .. "/BotLib/" .. string.gsub(botName, "npc_dota_", ""));
 
+-- aegis: telemetry init (safe — pcall'd so a failure here can never crash bots)
+pcall(require, GetScriptDirectory()..'/aegis/init')
+
 if BotBuild == nil
 then
 	print('[ERROR] No build config file found for bot: '..botName)
